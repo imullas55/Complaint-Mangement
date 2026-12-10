@@ -1,0 +1,37 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complaint Management System</title>
+</head>
+
+<body>
+    {% if user.is_authenticated %}
+    <nav>
+        <h2>Complaint Management System</h2>
+
+        <a href="{% url 'complaint_list' %}">Home</a>
+        <a href="{% url 'add_complaint' %}">Add Complaint</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+    {% endif %}
+
+    <hr>
+
+    <div>
+
+        {% block content %}
+
+        {% endblock %}
+
+    </div>
+
+</body>
+
+</html>

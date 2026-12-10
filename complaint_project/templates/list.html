@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Complaint Management System</h2>
+
+<a href="{% url 'add_complaint' %}">Add New Complaint</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Subject</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for complaint in complaints %}
+
+    <tr>
+        <td>{{ complaint.id }}</td>
+        <td>{{ complaint.name }}</td>
+        <td>{{ complaint.email }}</td>
+        <td>{{ complaint.subject }}</td>
+        <td>{{ complaint.description }}</td>
+        <td>{{ complaint.status }}</td>
+
+        <td>
+            <a href="{% url 'update_complaint' complaint.id %}">
+                Update
+            </a>
+
+            |
+
+            <a href="{% url 'delete_complaint' complaint.id %}"
+               onclick="return confirm('Are you sure you want to delete this complaint?')">
+                Delete
+            </a>
+        </td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="7">No complaints available.</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}
